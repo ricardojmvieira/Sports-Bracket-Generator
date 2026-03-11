@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Bracket Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Sports Bracket Generator</h1>
+  </header>
+
+  <main>
+    <!-- Setup Form -->
+    <section id="setup-section" class="card">
+      <h2>Tournament Setup</h2>
+      <form id="setup-form" novalidate>
+        <div class="form-group">
+          <label for="tournament-name">Tournament Name</label>
+          <input
+            type="text"
+            id="tournament-name"
+            placeholder="e.g. World Cup 2026"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="start-date">Start Date</label>
+            <input type="date" id="start-date" required />
+          </div>
+          <div class="form-group">
+            <label for="end-date">End Date</label>
+            <input type="date" id="end-date" required />
+          </div>
+        </div>
+
+        <div id="date-warning" class="warning hidden">
+          <span class="warning-icon">⚠</span>
+          <span id="date-warning-msg"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="team-count">Number of Teams</label>
+          <input
+            type="number"
+            id="team-count"
+            min="2"
+            max="128"
+            placeholder="e.g. 8"
+            required
+          />
+          <small class="hint">Must be an even number (e.g. 4, 8, 16, 32)</small>
+        </div>
+
+        <div id="teams-warning" class="warning hidden">
+          <span class="warning-icon">⚠</span>
+          <span>An odd number of competing teams is not allowed. Please enter an even number.</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Generate Bracket</button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Bracket Section -->
+    <section id="bracket-section" class="hidden">
+      <div id="bracket-header">
+        <div>
+          <h2 id="bracket-title"></h2>
+          <p id="bracket-dates" class="bracket-subtitle"></p>
+        </div>
+        <button id="edit-setup-btn" class="btn btn-secondary btn-sm">✏ Edit Setup</button>
+      </div>
+
+      <div id="bracket-container">
+        <!-- Rounds are injected here by app.js -->
+      </div>
+
+      <div class="bracket-actions">
+        <button id="save-btn" class="btn btn-primary">💾 Save Progress</button>
+        <button id="clear-btn" class="btn btn-danger">🗑 Clear Saved Data</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
